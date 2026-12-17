@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>星夜邮局 · 拆封 | LUNAPOST</title>
+<link rel="preload" as="image" href="desk.webp"><link rel="preload" as="image" href="frames/fall0.webp">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;overflow:hidden;overscroll-behavior:none;background:#120e10;color:#fff2d2;font-family:'Songti SC','STSong','SimSun','Noto Serif CJK SC',serif;touch-action:none}
+main,#room,#shade,canvas,#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:fixed;overflow:clip;isolation:isolate;pointer-events:auto;--pad:clamp(18px,3.2vw,54px)}
+#room{inset:-2%;width:104%;height:104%;background:center 52% / cover no-repeat url(desk.webp);will-change:transform;filter:brightness(.87) saturate(.91)}
+#shade{background:radial-gradient(ellipse at 50% 45%,transparent 40%,#09071028 69%,#08030777 105%),linear-gradient(0deg,#090509b0,transparent 17%,transparent 83%,#0b081044)}
+#stage{pointer-events:auto;touch-action:none;outline:none}
+button{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;border:none;color:inherit;background:transparent;font:inherit;padding:0;transition:opacity .2s,transform .2s,background .2s}
+button:hover{color:white;transform:scale(1.055)}button:active{transform:scale(.96)}button:focus-visible{outline:1px solid #ffe8b6;outline-offset:3px}
+#tools{position:absolute;right:var(--pad);top:max(3.5vh,env(safe-area-inset-top),18px);display:flex;gap:12px}
+#tools button{width:42px;height:42px;backdrop-filter:blur(10px);background:#140f1066;border:1px solid #ffedbe55;border-radius:50%;box-shadow:0 2px 12px #24131c1f}
+#tools button:hover{background:#291b16ad}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+header{position:absolute;left:var(--pad);top:max(3.6vh,env(safe-area-inset-top),18px);display:flex;align-items:center;gap:13px;filter:drop-shadow(0 2px 6px #150a04);pointer-events:none}
+header svg{width:62px;height:42px;stroke-width:1.6;color:#f7d493}
+header b{display:block;font-size:clamp(18px,1.45vw,28px);letter-spacing:.28em;font-weight:600}
+header small{display:block;font:normal 11px Georgia,serif;letter-spacing:.365em;margin-top:5px;color:#f3d5a3}
+#hint,#results{position:absolute;bottom:max(5.5vh,env(safe-area-inset-bottom),20px);left:50%;transform:translate(-50%,50%);white-space:nowrap;text-shadow:0 1px 8px #000,0 1px 3px #170d03;display:flex;align-items:center;justify-content:center;transition:opacity .38s}
+#hint{font-size:clamp(16px,1.18vw,22px);letter-spacing:.18em;pointer-events:none;gap:19px;bottom:max(7.8vh,env(safe-area-inset-bottom),27px)}
+#hint:before,#hint:after{content:'';width:clamp(28px,5vw,90px);height:1px;background:linear-gradient(90deg,transparent,#fad999)}
+#hint:after{transform:scaleX(-1)}
+#spot{position:absolute;left:0;top:0;pointer-events:none;filter:drop-shadow(0 1px 4px #381908);transition:opacity .2s}
+#spot i,#spot i:before{position:absolute;display:block;content:'';inset:-9px;border-radius:50%;border:1.5px solid #fff8dd;animation:point 2.2s infinite ease-out}
+#spot i:before{inset:-1.5px;animation-delay:.35s}
+@keyframes point{0%{transform:scale(.85);opacity:0}12%{opacity:.95}72%,100%{transform:scale(2.3);opacity:0}}
+@media(max-width:600px){header{gap:7px}header svg{width:45px}header small{font-size:10px;letter-spacing:.29em}header b{letter-spacing:.16em}#tools{gap:8px}#tools button{width:38px;height:38px}#results{gap:12px;font-size:15px}#again{padding:0 12px}#results button{gap:6px}#results svg{width:17px}#name{font-size:17px;letter-spacing:.09em}#hint{letter-spacing:.1em;gap:10px}}
+@media(max-height:550px){header{transform:scale(.8);transform-origin:top left}#tools{transform:scale(.85);transform-origin:top right}#results{bottom:8.5vh}#results button{min-height:34px}#hint{font-size:15px}}
+#still{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vh,135vw);pointer-events:none}
+#sub{position:absolute;bottom:max(3vh,12px);font:14px system-ui;letter-spacing:.12em;opacity:.79;text-align:center;width:100%;text-shadow:0 1px 5px black;pointer-events:none}
+#hint{bottom:max(8.3vh,45px)}
+#stage{cursor:grab}
+header small{font-size:12px}
+#tools button{color:#ffe2a9;background:#100f18a1}
+@media(max-width:540px){#tools{gap:6px}#tools button{width:34px;height:34px}header svg{width:34px}header b{font-size:16px}header small{font-size:10px}#hint{font-size:15px;letter-spacing:.1em}#sub{font-size:13px}}
+@media(max-height:580px){#hint{bottom:6vh}#sub{display:none}}
+#room{inset:-4%;width:108%;height:108%;filter:brightness(.91) saturate(.92);will-change:filter}
+#still{inset:auto;left:50%;top:50%;height:auto;width:min(100vh,127.39vw);transform:translate(-50%,-50%)}
+.off{opacity:0!important;pointer-events:none!important}
+#spot {opacity:.78}
+#sub{font-size:14px;letter-spacing:.09em;transition:opacity .25s}
+#hint{font-size:clamp(16px,1.2vw,21px);bottom:max(8.4vh,48px)}
+#hint,#sub,#tools{z-index:3}
+@media(max-height:650px){#hint{bottom:5vh}#sub{display:none}}
+@media(max-width:550px){#hint{font-size:16px}#sub{font-size:13px}}
+.off{visibility:hidden}#app:not(.close) #hint{bottom:10vh}#app.close #hint{bottom:max(7.7vh,46px)}
+</style></head>
+<body><main id="app"><div id="room"></div><div id="shade"></div><div id="dust"></div>
+<canvas id="still" aria-hidden="true" width="1030" height="1030"></canvas><canvas id="stage" tabindex="0" aria-label="点击盒身拿近或放回。拿近后拖动转动，向右撕开红色封条，向上掀盖。"></canvas>
+<div id="spot" class="off"><i></i></div>
+<header><svg viewBox="0 0 78 50"><path d="M21 17h36v24H21zM21 17l18 14 18-14M21 41l13-14m23 14L44 27M20 20L2 14q4 10 18 11M8 23q3 7 12 7M14 30l6 5M58 20l18-6q-4 10-18 11m12-2q-3 7-12 7m6 0l-6 5"/><path fill="currentColor" d="M39 1l2 6 5 1-5 1-2 6-2-6-5-1 5-1z"/></svg><div><b>星夜邮局</b><small>LUNAPOST</small></div></header>
+<div id="tools"><button id="reset" aria-label="重新装盒" title="重新装盒 (R)"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg></button><button id="sound" aria-label="关闭声音" title="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button><button id="full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button></div>
+<div id="hint" aria-live="polite">正在装盒…</div>
+<div id="sub"></div></main><script type="module" src="./main.js"></script></body></html>
